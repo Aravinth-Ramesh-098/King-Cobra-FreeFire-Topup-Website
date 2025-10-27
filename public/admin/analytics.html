@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Analytics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Admin Panel</h1>
+            <div>
+                <a href="/admin/dashboard.html" class="btn">Pending Orders</a>
+                <a href="/admin/analytics.html" class="btn">Analytics</a>
+                <a href="/admin/users.html" class="btn">Users</a>
+                <button class="btn btn-danger" onclick="adminLogout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+    <main class="container">
+        <section class="card">
+            <h2>Business Analytics</h2>
+            <div id="kpi-grid" class="kpi-grid">
+                <div class="kpi-card">
+                    <h3>Total Revenue</h3>
+                    <p class="number" id="total-revenue">₹0</p>
+                </div>
+                <div class="kpi-card">
+                    <h3>Approved Orders</h3>
+                    <p class="number" id="approved-orders">0</p>
+                </div>
+                <div class="kpi-card">
+                    <h3>Pending Orders</h3>
+                    <p class="number" id="pending-orders">0</p>
+                </div>
+                <div class="kpi-card">
+                    <h3>New Users</h3>
+                    <p class="number" id="new-users">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Sales Over Time (Daily Revenue)</h2>
+            <canvas id="salesChart"></canvas>
+        </section>
+
+        <section class="card">
+            <h2>Top Selling Products</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Units Sold</th>
+                        </tr>
+                    </thead>
+                    <tbody id="top-products-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <div id="toast" class="toast"></div>
+    <script src="admin.js"></script>
+</body>
+</html>

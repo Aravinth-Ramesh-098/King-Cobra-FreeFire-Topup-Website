@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Pending Orders</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Admin Panel</h1>
+            <div>
+                <a href="/admin/dashboard.html" class="btn">Pending Orders</a>
+                <a href="/admin/analytics.html" class="btn">Analytics</a>
+                <a href="/admin/users.html" class="btn">Users</a>
+                <button class="btn btn-danger" onclick="adminLogout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="card">
+            <h2>Pending Orders for Verification</h2>
+            <div class="loader" id="admin-loader"></div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Username</th>
+                            <th>User Phone</th>
+                            <th>Product</th>
+                            <th>FF UID</th>
+                            <th>Screenshot</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="admin.js"></script>
+</body>
+</html>

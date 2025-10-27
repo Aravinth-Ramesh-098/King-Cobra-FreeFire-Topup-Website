@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Cobra - FF Top Up</title>
+    <meta name="csrf-token" content="">
+    <link rel="stylesheet" href="/css/style.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🐍 KING COBRA</h1>
+            <a href="/dashboard.html" class="btn">🔐 My Account</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="card" id="product-list">
+            <h2>💎 Available Products</h2>
+            <div class="product-container">
+                <div class="card product-card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">💎</span>
+                    </div>
+                    <h3>200 DIAMONDS</h3>
+                    <p class="price">₹ 150</p>
+                    <button class="btn" data-product-name="200 DIAMONDS" data-product-price="150" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                </div>
+                <div class="card product-card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">💎</span>
+                    </div>
+                    <h3>620 DIAMONDS</h3>
+                    <p class="price">₹ 440</p>
+                    <button class="btn" data-product-name="620 DIAMONDS" data-product-price="440" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                </div>
+                 <div class="card product-card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">💎</span>
+                    </div>
+                    <h3>1040 DIAMONDS</h3>
+                    <p class="price">₹ 750</p>
+                    <button class="btn" data-product-name="1040 DIAMONDS" data-product-price="750" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                </div>
+                 <div class="card product-card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">💎</span>
+                    </div>
+                    <h3>1150 DIAMONDS</h3>
+                    <p class="price">₹ 760</p>
+                    <button class="btn" data-product-name="1150 DIAMONDS" data-product-price="760" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                </div>
+                <div class="card product-card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">💎</span>
+                    </div>
+                    <h3>2120 DIAMONDS</h3>
+                    <p class="price">₹ 1500</p>
+                    <button class="btn" data-product-name="2120 DIAMONDS" data-product-price="1500" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                </div>
+                <div class="card product-card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">💎</span>
+                    </div>
+                    <h3>4360 DIAMONDS</h3>
+                    <p class="price">₹ 2900</p>
+                    <button class="btn" data-product-name="4360 DIAMONDS" data-product-price="2900" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                </div>
+                <div class="card product-card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">💎</span>
+                    </div>
+                    <h3>4366 DIAMONDS</h3>
+                    <p class="price">₹ 2900</p>
+                    <button class="btn" data-product-name="4366 DIAMONDS" data-product-price="2900" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                </div>
+                <div class="card product-card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">💎</span>
+                    </div>
+                    <h3>5300 DIAMONDS</h3>
+                    <p class="price">₹ 3700</p>
+                    <button class="btn" data-product-name="5300 DIAMONDS" data-product-price="3700" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                </div>
+                <div class="card product-card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">💎</span>
+                    </div>
+                    <h3>9800 DIAMONDS</h3>
+                    <p class="price">₹ 5800</p>
+                    <button class="btn" data-product-name="9800 DIAMONDS" data-product-price="5800" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                </div>
+                <div class="card product-card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">💎</span>
+                    </div>
+                    <h3>11200 DIAMONDS</h3>
+                    <p class="price">₹ 6000</p>
+                    <button class="btn" data-product-name="11200 DIAMONDS" data-product-price="6000" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                </div>
+                <div class="card product-card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">💎</span>
+                    </div>
+                    <h3>22400 DIAMONDS</h3>
+                    <p class="price">₹ 12000</p>
+                    <button class="btn" data-product-name="22400 DIAMONDS" data-product-price="12000" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <div id="purchase-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePurchaseModal()">&times;</span>
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--text-color);"><i class="fas fa-clipboard-check" style="margin-right: 10px;"></i>Confirm Your Order</h2>
+
+            <div style="background: rgba(255, 255, 255, 0.6); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <span style="font-weight: 600; color: var(--text-color);">Product:</span>
+                    <span id="modal-product-name" style="color: var(--text-color); font-weight: 500;"></span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-weight: 600; color: var(--text-color);">Price:</span>
+                    <span style="color: var(--accent-blue); font-weight: 600; font-size: 1.1rem;">₹<span id="modal-product-price"></span></span>
+                </div>
+            </div>
+
+            <div style="margin: 2rem 0;">
+                <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                    <div style="width: 24px; height: 24px; background: var(--accent-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; margin-right: 12px;">1</div>
+                    <p style="font-weight: 600; color: var(--text-color); margin: 0;"><i class="fas fa-money-bill-wave" style="margin-right: 8px;"></i>Pay using the details below</p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.6); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                    <img src="/images/upi-qr.png" alt="UPI QR Code" class="qr-code" style="margin-bottom: 1rem;">
+                    <p style="margin: 0; color: var(--text-color);"><strong><i class="fas fa-mobile-alt" style="margin-right: 5px;"></i>UPI ID:</strong> <code style="background: rgba(0,0,0,0.1); padding: 0.25rem 0.5rem; border-radius: 4px; font-family: monospace;">8438650107@slc</code></p>
+                </div>
+            </div>
+
+            <div style="margin: 2rem 0;">
+                <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                    <div style="width: 24px; height: 24px; background: var(--accent-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; margin-right: 12px;">2</div>
+                    <p style="font-weight: 600; color: var(--text-color); margin: 0;"><i class="fas fa-crosshairs" style="margin-right: 8px;"></i>Enter game details and upload payment screenshot</p>
+                </div>
+                <form id="purchase-form" onsubmit="handlePurchase(event)" style="background: rgba(255, 255, 255, 0.6); padding: 1.5rem; border-radius: 12px;">
+                    <div class="uid-input-group" style="margin-bottom: 1rem;">
+                        <div style="position: relative; flex: 1; margin-right: 0.5rem;">
+                            <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--text-light); z-index: 1;"><i class="fas fa-gamepad"></i></span>
+                            <input type="text" id="ff-uid" placeholder="Free Fire UID" required style="padding: 16px 16px 16px 44px; font-size: 16px; border-radius: 12px; border: 1px solid var(--glass-border); background: var(--glass-bg); backdrop-filter: var(--glass-backdrop); -webkit-backdrop-filter: var(--glass-backdrop); color: var(--text-color); width: 100%; box-sizing: border-box;">
+                        </div>
+                        <button type="button" class="btn" onclick="verifyUid()" style="padding: 12px 16px; font-size: 0.9rem;"><i class="fas fa-check" style="margin-right: 5px;"></i>Verify</button>
+                    </div>
+                    <p id="verified-ign" class="message" style="display: none; margin-bottom: 1rem; padding: 0.75rem; border-radius: 8px; background: rgba(16, 185, 129, 0.1); color: var(--success); font-weight: 500; border: 1px solid rgba(16, 185, 129, 0.2);"></p>
+                    <div style="position: relative; margin-bottom: 1rem;">
+                        <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--text-light); z-index: 1;"><i class="fas fa-tag"></i></span>
+                        <input type="text" id="ff-ign" placeholder="In-Game Name (IGN)" readonly style="padding: 16px 16px 16px 44px; background: rgba(255, 255, 255, 0.4); cursor: not-allowed; opacity: 0.7; width: 100%; box-sizing: border-box;">
+                    </div>
+                    <div style="position: relative; margin-bottom: 1rem;">
+                        <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: var(--text-light); z-index: 1;"><i class="fas fa-credit-card"></i></span>
+                        <input type="text" id="transactionId" placeholder="UPI Transaction ID (Optional)" style="padding: 16px 16px 16px 44px; width: 100%; box-sizing: border-box;">
+                    </div>
+                    <label for="screenshot" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-color);"><i class="fas fa-camera" style="margin-right: 8px;"></i>Upload Payment Screenshot:</label>
+                    <div style="position: relative; margin-bottom: 1.5rem;">
+                        <input type="file" id="screenshot" accept="image/*" required style="position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer;">
+                        <button type="button" class="btn file-btn" style="width: 100%; padding: 14px; font-size: 1rem; font-weight: 600; background: var(--glass-bg); backdrop-filter: var(--glass-backdrop); -webkit-backdrop-filter: var(--glass-backdrop); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); cursor: pointer; position: relative; overflow: hidden;" onclick="document.getElementById('screenshot').click()">
+                            <span id="file-text">Choose File</span>
+                            <span id="file-name" style="display: none; font-weight: 500; color: var(--accent-blue);"></span>
+                        </button>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; padding: 14px; font-size: 1rem; font-weight: 600;"><i class="fas fa-rocket" style="margin-right: 8px;"></i>Submit Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+        <i class="fas fa-moon theme-icon" id="theme-icon"></i>
+    </div>
+
+    <script src="/js/main.min.js"></script>
+</body>
+</html>

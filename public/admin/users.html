@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - User Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Admin Panel</h1>
+            <div>
+                <a href="/admin/dashboard.html" class="btn">Pending Orders</a>
+                <a href="/admin/analytics.html" class="btn">Analytics</a>
+                <a href="/admin/users.html" class="btn">Users</a>
+                <button class="btn btn-danger" onclick="adminLogout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+    <main class="container">
+        <section class="card">
+            <h2>User Management</h2>
+            <input type="text" id="user-search" onkeyup="filterUsers()" placeholder="Search by name or phone...">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Joined On</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-body"></tbody>
+                </table>
+            </div>
+        </section>
+        
+        <div id="user-details-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeUserDetailsModal()">&times;</span>
+                <h2 id="modal-user-name">User Details</h2>
+                <div id="modal-user-orders"></div>
+            </div>
+        </div>
+    </main>
+    <div id="toast" class="toast"></div>
+    <script src="admin.js"></script>
+</body>
+</html>
