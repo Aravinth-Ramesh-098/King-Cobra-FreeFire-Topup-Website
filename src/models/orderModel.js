@@ -20,7 +20,7 @@ const orderSchema = new mongoose.Schema({
     type: String,
     required: true,
     trim: true,
-    match: [/^\d{9,12}$/, 'Invalid Free Fire UID format'],
+    match: [/^\d{8,13}$/, 'Invalid Free Fire UID format'],
   },
   userFreeFireIgn: {
     type: String,

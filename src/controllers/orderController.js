@@ -36,37 +36,39 @@ exports.createOrder = async (req, res) => {
         .json({ message: 'Only JPEG and PNG images are allowed.' });
     }
 
-    // Fraud detection: Check for duplicate orders from same user in last hour
-    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);
-    const recentOrders = await Order.countDocuments({
-      userId: req.user.id,
-      userFreeFireUid,
-      createdAt: { $gte: oneHourAgo },
-    });
+    // Allow multiple orders - removed duplicate order restriction
+    // Users can place multiple orders even for the same UID
 
-    if (recentOrders > 0) {
-      logger.warn(
-        `Potential duplicate order attempt by user ${req.user.id} for UID ${userFreeFireUid}`
+    // Optional: Verify UID and IGN match with Free Fire API (skip on API failure)
+    const axios = require('axios');
+    try {
+      const pythonApiResponse = await axios.get(
+        'https://freefire-api-six.vercel.app/get_player_personal_show',
+        {
+          params: { server: 'ind', uid: userFreeFireUid },
+          timeout: 5000, // Reduced timeout
+        }
       );
-      return res.status(400).json({
-        message:
-          'You have already placed an order for this UID recently. Please wait before placing another order.',
-      });
-    }
 
-    // Business rule: Prevent orders with same UID and different IGN
-    const existingOrder = await Order.findOne({
-      userFreeFireUid,
-      status: { $in: ['Pending', 'Approved'] },
-    });
+      const apiIgn = pythonApiResponse.data?.basicinfo?.nickname;
+      if (apiIgn) {
+        // Only check if we got a valid response from API
+        // Check if IGN matches (case-insensitive, trim whitespace)
+        const normalizedApiIgn = apiIgn.toLowerCase().trim();
+        const normalizedUserIgn = userFreeFireIgn.toLowerCase().trim();
 
-    if (existingOrder && existingOrder.userFreeFireIgn !== userFreeFireIgn) {
-      logger.warn(
-        `IGN mismatch for UID ${userFreeFireUid}: expected ${existingOrder.userFreeFireIgn}, got ${userFreeFireIgn}`
-      );
-      return res.status(400).json({
-        message: 'The IGN does not match our records for this UID.',
-      });
+        if (normalizedApiIgn !== normalizedUserIgn) {
+          logger.warn(`IGN mismatch for UID ${userFreeFireUid}: provided "${userFreeFireIgn}", API returned "${apiIgn}"`);
+          return res.status(400).json({
+            message: 'The provided IGN does not match the official Free Fire records for this UID. Please verify your In-Game Name.'
+          });
+        }
+      } else {
+        logger.warn(`API returned no IGN for UID ${userFreeFireUid}, skipping verification`);
+      }
+    } catch (apiError) {
+      // Log the error but don't fail the order - API might be temporarily down
+      logger.warn(`UID verification API failed for ${userFreeFireUid}: ${apiError.message} - proceeding without verification`);
     }
 
     // Optimize the uploaded image (optional)

@@ -16,12 +16,39 @@ document.addEventListener("DOMContentLoaded", () => {
 // --- Reusable Functions ---
 function showToast(message, type = "") {
   const toast = document.getElementById("toast");
+  if (!toast) return;
+
+  // Clear existing content and classes
   toast.textContent = message;
-  toast.className = "toast show";
-  if (type) toast.classList.add(type);
+  toast.className = "toast";
+
+  // Add type class and show
+  toast.classList.add(type, "show");
+
+  // Check if on mobile and adjust positioning
+  const isMobile = window.innerWidth <= 768;
+  if (isMobile) {
+    // Position toast in bottom-right corner on mobile, compact size
+    toast.style.position = 'fixed';
+    toast.style.bottom = '80px'; // Higher to avoid FAB button
+    toast.style.right = '20px';
+    toast.style.left = 'auto';
+    toast.style.top = 'auto';
+    toast.style.maxWidth = '250px';
+    toast.style.width = 'auto';
+    toast.style.minWidth = '200px';
+    toast.style.zIndex = '1002';
+    toast.style.transform = 'translateY(0)'; // Start visible
+    toast.style.animation = 'slideInUp 0.3s ease';
+    // Ensure it doesn't overflow screen
+    toast.style.boxSizing = 'border-box';
+    toast.style.margin = '0';
+  }
+
+  // Auto hide after 5 seconds
   setTimeout(() => {
-    toast.className = toast.className.replace("show", "");
-  }, 3000);
+    toast.classList.remove("show");
+  }, 5000);
 }
 
 function adminLogout() {

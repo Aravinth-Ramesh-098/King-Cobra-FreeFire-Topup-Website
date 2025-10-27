@@ -6,11 +6,21 @@ function toggleTheme() {
   document.documentElement.setAttribute('data-theme', newTheme);
   localStorage.setItem('theme', newTheme);
 
-  // Update theme toggle icon
+  // Update theme toggle icon with animation
   const themeIcon = document.getElementById('theme-icon');
   if (themeIcon) {
-    themeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    themeIcon.style.transform = 'scale(0.8)';
+    setTimeout(() => {
+      themeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+      themeIcon.style.transform = 'scale(1)';
+    }, 150);
   }
+
+  // Add transition effect to body
+  document.body.style.transition = 'background 0.5s ease';
+  setTimeout(() => {
+    document.body.style.transition = '';
+  }, 500);
 }
 
 function loadTheme() {
@@ -25,6 +35,88 @@ function loadTheme() {
   }
 }
 
+// --- CELEBRATION EFFECTS ---
+function showCelebration() {
+  const celebration = document.createElement('div');
+  celebration.className = 'celebration';
+
+  // Create confetti pieces
+  for (let i = 0; i < 20; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + 'px';
+    piece.style.animationDelay = Math.random() * 2 + 's';
+    piece.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+    celebration.appendChild(piece);
+  }
+
+  document.body.appendChild(celebration);
+
+  // Remove after animation
+  setTimeout(() => {
+    celebration.remove();
+  }, 3000);
+}
+
+// --- FLOATING ACTION BUTTON ---
+function initFAB() {
+  // Only show FAB on dashboard page
+  if (!window.location.pathname.includes('dashboard')) return;
+
+  const fab = document.createElement('button');
+  fab.className = 'fab';
+  fab.innerHTML = '!!!';
+  fab.title = 'Quick Actions';
+  fab.onclick = showQuickActions;
+
+  document.body.appendChild(fab);
+
+  // Animate in
+  setTimeout(() => {
+    fab.style.display = 'flex';
+    fab.style.animation = 'bounceIn 0.6s ease';
+  }, 1000);
+}
+
+function showQuickActions() {
+  // Create quick actions menu
+  const menu = document.createElement('div');
+  menu.className = 'quick-actions-menu';
+  menu.innerHTML = `
+    <div class="quick-action-item" onclick="window.location.href='/#product-list'">
+      <span class="action-icon">🛒</span>
+      <span>New Order</span>
+    </div>
+    <div class="quick-action-item" onclick="showFavorites()">
+      <span class="action-icon">❤️</span>
+      <span>Favorites</span>
+    </div>
+    <div class="quick-action-item" onclick="showOrderHistory()">
+      <span class="action-icon">📋</span>
+      <span>Order History</span>
+    </div>
+  `;
+
+  // Position menu above FAB
+  const fab = document.querySelector('.fab');
+  const rect = fab.getBoundingClientRect();
+  menu.style.position = 'fixed';
+  menu.style.bottom = (window.innerHeight - rect.top + 10) + 'px';
+  menu.style.right = (window.innerWidth - rect.right + 10) + 'px';
+
+  document.body.appendChild(menu);
+
+  // Close on outside click
+  setTimeout(() => {
+    document.addEventListener('click', function closeMenu(e) {
+      if (!menu.contains(e.target) && e.target !== fab) {
+        menu.remove();
+        document.removeEventListener('click', closeMenu);
+      }
+    });
+  }, 100);
+}
+
 // --- NOTIFICATION & MODAL LOGIC ---
 function showToast(message, type = "info") {
   const toast = document.getElementById("toast");
@@ -36,6 +128,26 @@ function showToast(message, type = "info") {
 
   // Add type class and show
   toast.classList.add(type, "show");
+
+  // Check if on mobile and adjust positioning
+  const isMobile = window.innerWidth <= 768;
+  if (isMobile) {
+      // Position toast in bottom-right corner on mobile, compact size
+      toast.style.position = 'fixed';
+      toast.style.bottom = '80px'; // Higher to avoid FAB button
+      toast.style.right = '20px';
+      toast.style.left = 'auto';
+      toast.style.top = 'auto';
+      toast.style.maxWidth = '250px';
+      toast.style.width = 'auto';
+      toast.style.minWidth = '200px';
+      toast.style.zIndex = '1002';
+      toast.style.transform = 'translateY(0)'; // Start visible
+      toast.style.animation = 'slideInUp 0.3s ease';
+      // Ensure it doesn't overflow screen
+      toast.style.boxSizing = 'border-box';
+      toast.style.margin = '0';
+  }
 
   // Auto hide after 5 seconds
   setTimeout(() => {
@@ -170,6 +282,9 @@ async function handlePurchase(event) {
 
     const data = await response.json();
     if (!response.ok) throw new Error(data.message);
+
+    // Show celebration on successful order
+    showCelebration();
 
     showToast("Order submitted successfully!", "success");
     closePurchaseModal();
@@ -419,10 +534,212 @@ async function fetchCsrfToken() {
   // console.log('CSRF token fetching skipped - protection disabled');
 }
 
+// --- SWIPE GESTURES ---
+function initSwipeGestures() {
+  let startX, startY, endX, endY;
+
+  document.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  });
+
+  document.addEventListener('touchend', (e) => {
+    endX = e.changedTouches[0].clientX;
+    endY = e.changedTouches[0].clientY;
+
+    const diffX = startX - endX;
+    const diffY = startY - endY;
+
+    // Minimum swipe distance
+    const minSwipeDistance = 50;
+
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > minSwipeDistance) {
+      if (diffX > 0) {
+        // Swipe left - next item
+        handleSwipe('left');
+      } else {
+        // Swipe right - previous item
+        handleSwipe('right');
+      }
+    }
+  });
+}
+
+function handleSwipe(direction) {
+  // Handle swipe on product cards or dashboard items
+  if (window.location.pathname.includes('dashboard')) {
+    // Swipe between dashboard sections
+    const sections = document.querySelectorAll('main > section');
+    let currentIndex = 0;
+
+    sections.forEach((section, index) => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top < window.innerHeight / 2) {
+        currentIndex = index;
+      }
+    });
+
+    if (direction === 'left' && currentIndex < sections.length - 1) {
+      sections[currentIndex + 1].scrollIntoView({ behavior: 'smooth' });
+    } else if (direction === 'right' && currentIndex > 0) {
+      sections[currentIndex - 1].scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+}
+
+// --- DRAG AND DROP UPLOAD ---
+function initDragDrop() {
+  const dropZone = document.querySelector('.drop-zone');
+  const fileInput = document.getElementById('screenshot');
+
+  if (!dropZone || !fileInput) return;
+
+  ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+    dropZone.addEventListener(eventName, preventDefaults, false);
+  });
+
+  function preventDefaults(e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+
+  ['dragenter', 'dragover'].forEach(eventName => {
+    dropZone.addEventListener(eventName, highlight, false);
+  });
+
+  ['dragleave', 'drop'].forEach(eventName => {
+    dropZone.addEventListener(eventName, unhighlight, false);
+  });
+
+  function highlight() {
+    dropZone.classList.add('dragover');
+  }
+
+  function unhighlight() {
+    dropZone.classList.remove('dragover');
+  }
+
+  dropZone.addEventListener('drop', handleDrop, false);
+
+  function handleDrop(e) {
+    const dt = e.dataTransfer;
+    const files = dt.files;
+
+    if (files.length > 0) {
+      fileInput.files = files;
+      fileInput.dispatchEvent(new Event('change'));
+    }
+  }
+}
+
+// --- LOADING STATES ---
+function showPageLoading() {
+  const overlay = document.createElement('div');
+  overlay.className = 'loading-overlay';
+  overlay.innerHTML = `
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p>Loading King Cobra...</p>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  // Remove after content loads
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      overlay.style.opacity = '0';
+      setTimeout(() => overlay.remove(), 300);
+    }, 500);
+  });
+}
+
+function createSkeletonCard(container) {
+  const skeleton = document.createElement('div');
+  skeleton.className = 'product-card skeleton-card';
+  skeleton.innerHTML = `
+    <div class="skeleton skeleton-title"></div>
+    <div class="skeleton skeleton-text"></div>
+    <div class="skeleton skeleton-button"></div>
+  `;
+  container.appendChild(skeleton);
+  return skeleton;
+}
+
+// --- FAVORITES SYSTEM ---
+function initFavorites() {
+  // Load favorites from localStorage
+  const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+
+  // Add favorite buttons to product cards
+  document.querySelectorAll('.product-card').forEach((card, index) => {
+    const favoriteBtn = document.createElement('button');
+    favoriteBtn.className = 'favorite-btn';
+    favoriteBtn.innerHTML = '❤️';
+    favoriteBtn.onclick = (e) => {
+      e.stopPropagation();
+      toggleFavorite(index);
+    };
+
+    if (favorites.includes(index)) {
+      favoriteBtn.classList.add('favorited');
+    }
+
+    card.appendChild(favoriteBtn);
+  });
+}
+
+function toggleFavorite(productIndex) {
+  const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+  const index = favorites.indexOf(productIndex);
+
+  if (index > -1) {
+    favorites.splice(index, 1);
+  } else {
+    favorites.push(productIndex);
+  }
+
+  localStorage.setItem('favorites', JSON.stringify(favorites));
+
+  // Update UI
+  const btn = document.querySelectorAll('.favorite-btn')[productIndex];
+  btn.classList.toggle('favorited');
+
+  showToast(
+    btn.classList.contains('favorited') ? 'Added to favorites!' : 'Removed from favorites',
+    'info'
+  );
+}
+
+function showFavorites() {
+  const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+  if (favorites.length === 0) {
+    showToast('No favorites yet. Add some products to favorites!', 'info');
+    return;
+  }
+
+  // Show favorites modal or redirect to favorites page
+  showToast(`You have ${favorites.length} favorite products`, 'info');
+}
+
 // --- EVENT LISTENERS ---
 document.addEventListener("DOMContentLoaded", () => {
   // Load theme on page load
   loadTheme();
+
+  // Show page loading
+  showPageLoading();
+
+  // Initialize FAB
+  initFAB();
+
+  // Initialize swipe gestures
+  initSwipeGestures();
+
+  // Initialize drag and drop
+  initDragDrop();
+
+  // Initialize favorites
+  initFavorites();
 
   // Fetch CSRF token
   fetchCsrfToken();
