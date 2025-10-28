@@ -11,14 +11,47 @@
     <nav class="navbar">
         <div class="container">
             <h1 class="logo">Admin Panel</h1>
-            <div>
+            <div class="nav-links">
                 <a href="/admin/dashboard.html" class="btn">Pending Orders</a>
                 <a href="/admin/analytics.html" class="btn">Analytics</a>
                 <a href="/admin/users.html" class="btn">Users</a>
                 <button class="btn btn-danger" onclick="adminLogout()">Logout</button>
             </div>
+            <button class="hamburger-menu" onclick="toggleMobileMenu()" title="Menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
         </div>
     </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+        <div class="mobile-menu">
+            <div class="mobile-menu-header">
+                <h3>Admin Menu</h3>
+                <button class="close-menu-btn" onclick="toggleMobileMenu()">&times;</button>
+            </div>
+            <div class="mobile-menu-links">
+                <a href="/admin/dashboard.html" class="mobile-menu-item" onclick="toggleMobileMenu()">
+                    <span class="menu-icon">📋</span>
+                    <span>Pending Orders</span>
+                </a>
+                <a href="/admin/analytics.html" class="mobile-menu-item" onclick="toggleMobileMenu()">
+                    <span class="menu-icon">📊</span>
+                    <span>Analytics</span>
+                </a>
+                <a href="/admin/users.html" class="mobile-menu-item" onclick="toggleMobileMenu()">
+                    <span class="menu-icon">👥</span>
+                    <span>Users</span>
+                </a>
+                <button class="mobile-menu-item logout-btn" onclick="adminLogout()">
+                    <span class="menu-icon">🚪</span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </div>
     <main class="container">
         <section class="card">
             <h2>Business Analytics</h2>

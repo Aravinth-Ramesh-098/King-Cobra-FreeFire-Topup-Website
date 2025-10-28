@@ -113,7 +113,7 @@ async function fetchPendingOrders() {
                     <td data-label="Actions">
                         <button class="btn btn-success" onclick="processOrder('${
                           order._id
-                        }', 'approve')">Complete Order</button>
+                        }', 'approve')">Complete</button>
                         <button class="btn btn-danger" onclick="processOrder('${
                           order._id
                         }', 'reject')">Reject</button>
@@ -286,4 +286,18 @@ async function viewUserDetails(userId) {
 
 function closeUserDetailsModal() {
   document.getElementById("user-details-modal").style.display = "none";
+}
+
+// --- Mobile Menu Toggle ---
+function toggleMobileMenu() {
+  const overlay = document.getElementById("mobile-menu-overlay");
+  const hamburger = document.querySelector(".hamburger-menu");
+
+  if (overlay.classList.contains("active")) {
+    overlay.classList.remove("active");
+    hamburger.classList.remove("active");
+  } else {
+    overlay.classList.add("active");
+    hamburger.classList.add("active");
+  }
 }

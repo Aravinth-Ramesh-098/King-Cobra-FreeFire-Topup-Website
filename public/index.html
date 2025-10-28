@@ -17,8 +17,9 @@
     </nav>
 
     <main class="container">
-        <section class="card" id="product-list">
-            <h2>💎 Available Products</h2>
+        <!-- Topups Section -->
+        <section class="card" id="topups-section">
+            <h2>💎 Topups</h2>
             <div class="product-container">
                 <div class="card product-card">
                     <div style="text-align: center; margin-bottom: 1rem;">
@@ -36,7 +37,7 @@
                     <p class="price">₹ 440</p>
                     <button class="btn" data-product-name="620 DIAMONDS" data-product-price="440" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
                 </div>
-                 <div class="card product-card">
+                  <div class="card product-card">
                     <div style="text-align: center; margin-bottom: 1rem;">
                         <span style="font-size: 2rem;">💎</span>
                     </div>
@@ -44,7 +45,7 @@
                     <p class="price">₹ 750</p>
                     <button class="btn" data-product-name="1040 DIAMONDS" data-product-price="750" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
                 </div>
-                 <div class="card product-card">
+                  <div class="card product-card">
                     <div style="text-align: center; margin-bottom: 1rem;">
                         <span style="font-size: 2rem;">💎</span>
                     </div>
@@ -107,6 +108,44 @@
                     <h3>22400 DIAMONDS</h3>
                     <p class="price">₹ 12000</p>
                     <button class="btn" data-product-name="22400 DIAMONDS" data-product-price="12000" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memberships Section -->
+        <section class="card" id="memberships-section">
+            <h2>👑 Memberships</h2>
+            <div class="product-container">
+                <!-- Weekly Membership -->
+                <div class="card product-card membership-card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">📅</span>
+                    </div>
+                    <h3>Weekly Membership</h3>
+                    <div style="margin: 1rem 0;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span>Fast Delivery</span>
+                            <span class="price">₹ 150</span>
+                        </div>
+                        <button class="btn" data-product-name="Weekly Membership - Fast Delivery" data-product-price="150" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                    </div>
+                    <div style="margin: 1rem 0;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span>Slow Delivery</span>
+                            <span class="price">₹ 145</span>
+                        </div>
+                        <button class="btn" data-product-name="Weekly Membership - Slow Delivery" data-product-price="145" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- Monthly Membership -->
+                <div class="card product-card membership-card">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">📆</span>
+                    </div>
+                    <h3>Monthly Membership</h3>
+                    <p class="price">₹ 760</p>
+                    <button class="btn" data-product-name="Monthly Membership" data-product-price="760" onclick="openPurchaseModal(this)">🛒 Buy Now</button>
                 </div>
             </div>
         </section>
