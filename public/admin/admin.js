@@ -107,9 +107,7 @@ async function fetchPendingOrders() {
         order.amount
       })</td>
                     <td data-label="FF UID">${order.userFreeFireUid}</td>
-                    <td data-label="Screenshot"><a href="${
-                      order.screenshotUrl
-                    }" target="_blank" class="btn">View</a></td>
+                    <td data-label="Screenshot"><button class="btn" onclick="viewScreenshot('${order.screenshotUrl}', '${order.productName}', '${order.userId.name}')">View</button></td>
                     <td data-label="Actions">
                         <button class="btn btn-success" onclick="processOrder('${
                           order._id
@@ -286,6 +284,48 @@ async function viewUserDetails(userId) {
 
 function closeUserDetailsModal() {
   document.getElementById("user-details-modal").style.display = "none";
+}
+
+// --- Screenshot Modal ---
+function viewScreenshot(imageUrl, productName, userName) {
+  // Create modal if it doesn't exist
+  let modal = document.getElementById("screenshot-modal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "screenshot-modal";
+    modal.className = "modal";
+    modal.innerHTML = `
+      <div class="modal-content screenshot-modal-content">
+        <span class="close-btn" onclick="closeScreenshotModal()">&times;</span>
+        <div class="screenshot-modal-header">
+          <h3>Screenshot - ${productName}</h3>
+          <p>Customer: ${userName}</p>
+        </div>
+        <div class="screenshot-container">
+          <img id="screenshot-image" src="" alt="Payment Screenshot" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    // Close modal when clicking outside
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        closeScreenshotModal();
+      }
+    });
+  }
+
+  // Set image source and show modal
+  document.getElementById("screenshot-image").src = imageUrl;
+  modal.style.display = "flex";
+}
+
+function closeScreenshotModal() {
+  const modal = document.getElementById("screenshot-modal");
+  if (modal) {
+    modal.style.display = "none";
+  }
 }
 
 // --- Mobile Menu Toggle ---

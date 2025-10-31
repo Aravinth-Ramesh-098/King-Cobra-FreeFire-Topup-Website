@@ -29,11 +29,11 @@ exports.createOrder = async (req, res) => {
     }
 
     // Check file type
-    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp', 'image/gif', 'image/bmp'];
     if (!allowedTypes.includes(req.file.mimetype)) {
       return res
         .status(400)
-        .json({ message: 'Only JPEG and PNG images are allowed.' });
+        .json({ message: 'Only JPEG, PNG, WebP, GIF, and BMP images are allowed.' });
     }
 
     // Allow multiple orders - removed duplicate order restriction
@@ -77,7 +77,12 @@ exports.createOrder = async (req, res) => {
       screenshotUrl = await imageOptimizer.optimizeScreenshot(req.file.filename);
     } catch (error) {
       logger.warn(`Image optimization failed for ${req.file.filename}, using original: ${error.message}`);
-      screenshotUrl = `/uploads/${req.file.filename}`;
+      screenshotUrl = `uploads/${req.file.filename}`;
+    }
+
+    // Ensure the URL starts with / for proper routing
+    if (!screenshotUrl.startsWith('/')) {
+      screenshotUrl = '/' + screenshotUrl;
     }
 
     const order = await Order.create({

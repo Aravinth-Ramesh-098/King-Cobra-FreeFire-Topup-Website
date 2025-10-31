@@ -59,63 +59,7 @@ function showCelebration() {
 }
 
 // --- FLOATING ACTION BUTTON ---
-function initFAB() {
-  // Only show FAB on dashboard page
-  if (!window.location.pathname.includes('dashboard')) return;
-
-  const fab = document.createElement('button');
-  fab.className = 'fab';
-  fab.innerHTML = '!!!';
-  fab.title = 'Quick Actions';
-  fab.onclick = showQuickActions;
-
-  document.body.appendChild(fab);
-
-  // Animate in
-  setTimeout(() => {
-    fab.style.display = 'flex';
-    fab.style.animation = 'bounceIn 0.6s ease';
-  }, 1000);
-}
-
-function showQuickActions() {
-  // Create quick actions menu
-  const menu = document.createElement('div');
-  menu.className = 'quick-actions-menu';
-  menu.innerHTML = `
-    <div class="quick-action-item" onclick="window.location.href='/#product-list'">
-      <span class="action-icon">🛒</span>
-      <span>New Order</span>
-    </div>
-    <div class="quick-action-item" onclick="showFavorites()">
-      <span class="action-icon">❤️</span>
-      <span>Favorites</span>
-    </div>
-    <div class="quick-action-item" onclick="showOrderHistory()">
-      <span class="action-icon">📋</span>
-      <span>Order History</span>
-    </div>
-  `;
-
-  // Position menu above FAB
-  const fab = document.querySelector('.fab');
-  const rect = fab.getBoundingClientRect();
-  menu.style.position = 'fixed';
-  menu.style.bottom = (window.innerHeight - rect.top + 10) + 'px';
-  menu.style.right = (window.innerWidth - rect.right + 10) + 'px';
-
-  document.body.appendChild(menu);
-
-  // Close on outside click
-  setTimeout(() => {
-    document.addEventListener('click', function closeMenu(e) {
-      if (!menu.contains(e.target) && e.target !== fab) {
-        menu.remove();
-        document.removeEventListener('click', closeMenu);
-      }
-    });
-  }, 100);
-}
+// FAB functionality removed as requested
 
 // --- NOTIFICATION & MODAL LOGIC ---
 function showToast(message, type = "info") {
@@ -134,7 +78,7 @@ function showToast(message, type = "info") {
   if (isMobile) {
       // Position toast in bottom-right corner on mobile, compact size
       toast.style.position = 'fixed';
-      toast.style.bottom = '80px'; // Higher to avoid FAB button
+      toast.style.bottom = '20px'; // Standard position without FAB
       toast.style.right = '20px';
       toast.style.left = 'auto';
       toast.style.top = 'auto';
@@ -243,6 +187,7 @@ function closePurchaseModal() {
   document.getElementById("file-text").style.display = "inline";
   document.getElementById("file-name").style.display = "none";
   document.getElementById("file-name").textContent = "";
+
 }
 
 // --- API CALLS ---
@@ -666,60 +611,7 @@ function createSkeletonCard(container) {
 }
 
 // --- FAVORITES SYSTEM ---
-function initFavorites() {
-  // Load favorites from localStorage
-  const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
-
-  // Add favorite buttons to product cards
-  document.querySelectorAll('.product-card').forEach((card, index) => {
-    const favoriteBtn = document.createElement('button');
-    favoriteBtn.className = 'favorite-btn';
-    favoriteBtn.innerHTML = '❤️';
-    favoriteBtn.onclick = (e) => {
-      e.stopPropagation();
-      toggleFavorite(index);
-    };
-
-    if (favorites.includes(index)) {
-      favoriteBtn.classList.add('favorited');
-    }
-
-    card.appendChild(favoriteBtn);
-  });
-}
-
-function toggleFavorite(productIndex) {
-  const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
-  const index = favorites.indexOf(productIndex);
-
-  if (index > -1) {
-    favorites.splice(index, 1);
-  } else {
-    favorites.push(productIndex);
-  }
-
-  localStorage.setItem('favorites', JSON.stringify(favorites));
-
-  // Update UI
-  const btn = document.querySelectorAll('.favorite-btn')[productIndex];
-  btn.classList.toggle('favorited');
-
-  showToast(
-    btn.classList.contains('favorited') ? 'Added to favorites!' : 'Removed from favorites',
-    'info'
-  );
-}
-
-function showFavorites() {
-  const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
-  if (favorites.length === 0) {
-    showToast('No favorites yet. Add some products to favorites!', 'info');
-    return;
-  }
-
-  // Show favorites modal or redirect to favorites page
-  showToast(`You have ${favorites.length} favorite products`, 'info');
-}
+// Favorites functionality removed as requested
 
 // --- EVENT LISTENERS ---
 document.addEventListener("DOMContentLoaded", () => {
@@ -729,8 +621,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Show page loading
   showPageLoading();
 
-  // Initialize FAB
-  initFAB();
+  // FAB functionality removed
 
   // Initialize swipe gestures
   initSwipeGestures();
@@ -738,8 +629,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initialize drag and drop
   initDragDrop();
 
-  // Initialize favorites
-  initFavorites();
+  // Favorites functionality removed
 
   // Fetch CSRF token
   fetchCsrfToken();

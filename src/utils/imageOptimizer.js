@@ -36,15 +36,33 @@ class ImageOptimizer {
     try {
       const filename = path.basename(inputPath);
       const output = outputPath || path.join(this.optimizedDir, filename);
+      const ext = path.extname(filename).toLowerCase();
 
-      await sharp(inputPath)
+      let sharpInstance = sharp(inputPath)
         .resize(800, 600, {
           fit: 'inside',
           withoutEnlargement: true,
-        })
-        .jpeg({ quality: 80, progressive: true })
-        .png({ quality: 80, compressionLevel: 8 })
-        .toFile(output);
+        });
+
+      // Handle different image formats
+      if (ext === '.jpg' || ext === '.jpeg') {
+        sharpInstance = sharpInstance.jpeg({ quality: 80, progressive: true });
+      } else if (ext === '.png') {
+        sharpInstance = sharpInstance.png({ quality: 80, compressionLevel: 8 });
+      } else if (ext === '.webp') {
+        sharpInstance = sharpInstance.webp({ quality: 80 });
+      } else if (ext === '.gif') {
+        // For GIF, just resize without changing format to preserve animation
+        sharpInstance = sharpInstance.gif();
+      } else if (ext === '.bmp') {
+        // Convert BMP to PNG
+        sharpInstance = sharpInstance.png({ quality: 80, compressionLevel: 8 });
+      } else {
+        // Default to JPEG for unknown formats
+        sharpInstance = sharpInstance.jpeg({ quality: 80, progressive: true });
+      }
+
+      await sharpInstance.toFile(output);
 
       // Get file sizes for logging
       const inputStats = await fs.stat(inputPath);
@@ -77,7 +95,7 @@ class ImageOptimizer {
     try {
       const files = await fs.readdir(this.uploadDir);
       const imageFiles = files.filter(file =>
-        /\.(jpg|jpeg|png)$/i.test(file)
+        /\.(jpg|jpeg|png|webp|gif|bmp)$/i.test(file)
       );
 
       logger.info(`Starting batch optimization of ${imageFiles.length} images`);

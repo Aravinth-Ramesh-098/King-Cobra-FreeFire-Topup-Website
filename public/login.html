@@ -5,57 +5,289 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login / Register - King Cobra</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="container">
-            <h1 class="logo">🐍 KING COBRA</h1>
-            <a href="/" class="btn">🏠 Home</a>
+    <!-- Hero Background -->
+    <div class="login-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-logo">
+                <img src="/images/Cobra Logo.png" alt="King Cobra Logo" class="hero-logo-image">
+                <h1 class="hero-title">KING COBRA</h1>
+            </div>
+            <p class="hero-subtitle">Your Ultimate Gaming Experience</p>
         </div>
-    </nav>
+    </div>
 
-    <main class="container">
-        <div class="login-container">
-            <div class="login-card card">
-                <div class="login-header">
-                    <div class="login-icon">🔐</div>
-                    <h2>Welcome Back</h2>
-                    <p>Sign in to your account or create a new one</p>
+    <!-- Login Form -->
+    <div class="login-wrapper">
+        <div class="login-form-container">
+            <div class="login-form-card">
+                <div class="login-form-header">
+                    <div class="login-form-icon">
+                        <img src="/images/Cobra Logo.png" alt="King Cobra Logo">
+                    </div>
+                    <h2 class="login-form-title">Welcome Back</h2>
+                    <p class="login-form-subtitle">Secure access to your gaming account</p>
                 </div>
 
-                <div id="phone-step" class="login-step">
-                    <div class="input-group">
-                        <label for="phone">Phone Number</label>
-                        <div class="input-wrapper">
-                            <span class="input-icon">+91</span>
-                            <input type="tel" id="phone" placeholder="Enter 10-digit number" maxlength="10" required>
+                <!-- Progress Indicator -->
+                <div class="login-progress">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span class="step-label">Phone</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <span class="step-label">Verify</span>
+                    </div>
+                </div>
+
+                <!-- Phone Step -->
+                <div id="phone-step" class="login-step active">
+                    <div class="step-content">
+                        <div class="input-field">
+                            <label class="input-label">
+                                <i class="fas fa-mobile-alt"></i>
+                                Phone Number
+                            </label>
+                            <div class="input-container">
+                                <div class="country-code">
+                                    <span></span>
+                                </div>
+                                <input type="tel" id="phone" placeholder="Enter your Phone number" maxlength="10" required>
+                            </div>
+                        </div>
+                        <button type="button" class="login-primary-btn" onclick="sendOtp()">
+                            <span class="btn-text">Send Verification Code</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- OTP Step -->
+                <div id="otp-step" class="login-step">
+                    <div class="step-content">
+                        <div class="otp-input-section">
+                            <label class="input-label">
+                                <i class="fas fa-key"></i>
+                                Verification Code
+                            </label>
+                            <p class="otp-instruction">Enter the 6-digit code sent to +91 <span id="phone-display"></span></p>
+                            <div class="otp-input-container">
+                                <input type="text" id="otp" placeholder="000000" maxlength="6" required>
+                            </div>
+                        </div>
+
+                        <div id="name-field" class="input-field" style="display:none;">
+                            <label class="input-label">
+                                <i class="fas fa-user"></i>
+                                Full Name
+                            </label>
+                            <input type="text" id="name" placeholder="Enter your full name" required>
+                        </div>
+
+                        <button type="button" class="login-primary-btn" onclick="verifyOtp()">
+                            <span class="btn-text">Verify & Continue</span>
+                            <i class="fas fa-check"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Messages -->
+                <div id="message" class="login-message"></div>
+
+                <!-- Footer -->
+                <div class="login-footer">
+                    <div class="security-badges">
+                        <div class="security-badge">
+                            <i class="fas fa-lock"></i>
+                            <span>256-bit SSL</span>
+                        </div>
+                        <div class="security-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>OTP Protected</span>
                         </div>
                     </div>
-                    <button class="btn login-btn" onclick="sendOtp()">📤 Send OTP</button>
-                </div>
-
-                <div id="otp-step" class="login-step" style="display:none;">
-                    <div class="input-group">
-                        <label for="otp">Verification Code</label>
-                        <input type="text" id="otp" placeholder="Enter 6-digit OTP" maxlength="6" required>
-                    </div>
-                    <div id="name-field" class="input-group" style="display:none;">
-                        <label for="name">👤 Full Name</label>
-                        <input type="text" id="name" placeholder="Enter your full name" required>
-                    </div>
-                    <button class="btn login-btn" onclick="verifyOtp()">✅ Verify & Continue</button>
-                </div>
-
-                <div id="message" class="message"></div>
-
-                <div class="login-footer">
-                    <p>🔒 Secure login powered by OTP verification</p>
+                    <p class="login-disclaimer">
+                        By continuing, you agree to our Terms of Service and Privacy Policy
+                    </p>
                 </div>
             </div>
+
+            <!-- Alternative Actions -->
+            <div class="login-alternatives">
+                <a href="/" class="alternative-link">
+                    <i class="fas fa-home"></i>
+                    Back to Home
+                </a>
+            </div>
         </div>
-    </main>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="login-floating-elements">
+        <div class="login-float-item" style="top: 20%; left: 10%; animation-delay: 0s;">
+            <i class="fas fa-gamepad"></i>
+        </div>
+        <div class="login-float-item" style="top: 60%; right: 15%; animation-delay: 2s;">
+            <i class="fas fa-trophy"></i>
+        </div>
+        <div class="login-float-item" style="bottom: 30%; left: 20%; animation-delay: 4s;">
+            <i class="fas fa-star"></i>
+        </div>
+        <div class="login-float-item" style="top: 40%; right: 10%; animation-delay: 6s;">
+            <i class="fas fa-crown"></i>
+        </div>
+    </div>
 
     <div id="toast" class="toast"></div>
+    <script>
+        // Update progress indicator
+        function updateProgress(step) {
+            console.log('Updating progress to step:', step);
+            const steps = document.querySelectorAll('.progress-step');
+
+            // Reset all steps
+            steps.forEach(s => s.classList.remove('active', 'completed'));
+
+            if (step === 1) {
+                steps[0].classList.add('active');
+                console.log('Step 1 activated');
+            } else if (step === 2) {
+                steps[0].classList.add('completed');
+                steps[1].classList.add('active');
+                console.log('Step 2 activated');
+            }
+        }
+
+        // Enhanced sendOtp function
+        async function sendOtp() {
+            console.log('sendOtp function called');
+            const phone = document.getElementById('phone').value.trim();
+            const messageEl = document.getElementById('message');
+
+            // Validate phone number
+            if (!phone || phone.length !== 10 || !/^\d{10}$/.test(phone)) {
+                showLoginMessage('Please enter a valid 10-digit phone number.', 'error');
+                return;
+            }
+
+            // Show loading state
+            const button = document.querySelector('.login-primary-btn');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            button.disabled = true;
+
+            try {
+                const response = await fetch('/api/auth/send-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone })
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.message);
+
+                console.log('OTP sent successfully, switching to step 2');
+
+                // Set phone number display first
+                document.getElementById('phone-display').textContent = phone;
+
+                // Switch to OTP step with proper state management
+                const phoneStep = document.getElementById('phone-step');
+                const otpStep = document.getElementById('otp-step');
+
+                // Remove active class from phone step
+                phoneStep.classList.remove('active');
+                // Add active class to OTP step
+                otpStep.classList.add('active');
+
+                // Update progress indicator
+                console.log('About to call updateProgress(2)');
+                updateProgress(2);
+                console.log('updateProgress(2) called');
+
+                // Show name field for new users
+                if (!data.userExists) {
+                    document.getElementById('name-field').style.display = 'block';
+                    document.getElementById('name').required = true;
+                }
+
+                showLoginMessage(data.message, 'success');
+            } catch (error) {
+                showLoginMessage(`Error: ${error.message}`, 'error');
+            } finally {
+                // Reset button state
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+
+        // Enhanced verifyOtp function
+        async function verifyOtp() {
+            const otp = document.getElementById('otp').value.trim();
+            const name = document.getElementById('name').value.trim();
+
+            // Get phone from the display span since we're in OTP step
+            const phoneDisplay = document.getElementById('phone-display').textContent;
+            const phone = phoneDisplay.replace(/\s+/g, ''); // Remove any spaces
+
+            // Validate OTP
+            if (!otp || otp.length !== 6 || !/^\d{6}$/.test(otp)) {
+                showLoginMessage('Please enter a valid 6-digit OTP.', 'error');
+                return;
+            }
+
+            // Validate name for new users
+            const nameField = document.getElementById('name-field');
+            if (nameField.style.display !== 'none' && !name) {
+                showLoginMessage('Please enter your full name to create an account.', 'error');
+                return;
+            }
+
+            // Show loading state
+            const button = document.querySelector('#otp-step .login-primary-btn');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+            button.disabled = true;
+
+            try {
+                const response = await fetch('/api/auth/verify-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone, otp, name })
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.message);
+
+                localStorage.setItem('authToken', data.token);
+                showLoginMessage('Login successful! Redirecting...', 'success');
+
+                setTimeout(() => {
+                    window.location.href = '/dashboard.html';
+                }, 1500);
+            } catch (error) {
+                showLoginMessage(`Error: ${error.message}`, 'error');
+            } finally {
+                // Reset button state
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+
+        function showLoginMessage(message, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = message;
+            messageEl.className = `login-message ${type}`;
+            messageEl.style.display = 'block';
+
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 5000);
+        }
+    </script>
     <script src="/js/main.js"></script>
 </body>
 </html>
